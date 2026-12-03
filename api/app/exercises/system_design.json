@@ -1,0 +1,212 @@
+[
+ {
+  "kind": "system_design",
+  "slug": "short-links",
+  "difficulty": "medium",
+  "topics": [
+   "Hashing",
+   "Caching",
+   "Databases"
+  ],
+  "title": {
+   "es": "Acortador de enlaces",
+   "en": "Link shortener"
+  },
+  "statement": {
+   "es": "Diseña un servicio que convierte URLs largas en enlaces cortos y redirige a quien los abre. Debe soportar 100 millones de enlaces nuevos al mes y 10 veces más redirecciones, con estadísticas básicas de clics.",
+   "en": "Design a service that turns long URLs into short links and redirects whoever opens them. It must handle 100 million new links a month and 10x more redirects, with basic click statistics."
+  },
+  "focus": [
+   "key generation and collisions",
+   "read-heavy caching",
+   "storage size estimate",
+   "analytics without slowing redirects"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Cómo soportas alias personalizados?",
+    "¿Cómo evitas abuso y enlaces maliciosos?"
+   ],
+   "en": [
+    "How do you support custom aliases?",
+    "How do you prevent abuse and malicious links?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "system_design",
+  "slug": "rate-limiter",
+  "difficulty": "medium",
+  "topics": [
+   "Distributed Systems",
+   "Caching"
+  ],
+  "title": {
+   "es": "Limitador de peticiones",
+   "en": "Rate limiter"
+  },
+  "statement": {
+   "es": "Diseña un limitador de peticiones para una API pública: cada cliente tiene un límite por minuto según su plan. Corre delante de 50 servidores y debe agregar menos de 5 ms de latencia.",
+   "en": "Design a rate limiter for a public API: each client has a per-minute limit based on its plan. It runs in front of 50 servers and must add less than 5 ms of latency."
+  },
+  "focus": [
+   "algorithm choice (token bucket, sliding window)",
+   "shared state across servers",
+   "failure mode when the store is down",
+   "headers and client feedback"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Qué pasa si Redis se cae?",
+    "¿Cómo limitas por usuario y por IP a la vez?"
+   ],
+   "en": [
+    "What happens if Redis goes down?",
+    "How do you limit per user and per IP at once?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "system_design",
+  "slug": "chat-messaging",
+  "difficulty": "hard",
+  "topics": [
+   "Real-time",
+   "Queues",
+   "Databases"
+  ],
+  "title": {
+   "es": "Mensajería en tiempo real",
+   "en": "Real-time messaging"
+  },
+  "statement": {
+   "es": "Diseña una app de chat con conversaciones 1 a 1 y grupos de hasta 500 personas, indicador de entregado/leído y soporte para dispositivos que se desconectan. 20 millones de usuarios activos al día.",
+   "en": "Design a chat app with 1:1 conversations and groups of up to 500 people, delivered/read receipts, and support for devices that go offline. 20 million daily active users."
+  },
+  "focus": [
+   "connection management (WebSockets)",
+   "message ordering and delivery guarantees",
+   "fan-out for groups",
+   "offline sync and storage"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Cómo agregas cifrado de extremo a extremo?",
+    "¿Cómo escalas la presencia (en línea/desconectado)?"
+   ],
+   "en": [
+    "How do you add end-to-end encryption?",
+    "How do you scale presence (online/offline)?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "system_design",
+  "slug": "payments-ledger",
+  "difficulty": "hard",
+  "topics": [
+   "Consistency",
+   "Databases",
+   "Idempotency"
+  ],
+  "title": {
+   "es": "Pagos y libro mayor",
+   "en": "Payments and ledger"
+  },
+  "statement": {
+   "es": "Diseña el sistema que cobra a clientes con tarjeta a través de un procesador externo y registra cada movimiento en un libro mayor. Ningún cobro puede duplicarse ni perderse, aunque fallen la red o el procesador.",
+   "en": "Design the system that charges customers' cards through an external processor and records every movement in a ledger. No charge may be duplicated or lost, even if the network or the processor fails."
+  },
+  "focus": [
+   "idempotency keys",
+   "double-entry ledger",
+   "reconciliation with the processor",
+   "retries and timeouts"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Cómo manejas reembolsos parciales?",
+    "¿Cómo auditas que el saldo cuadra?"
+   ],
+   "en": [
+    "How do you handle partial refunds?",
+    "How do you audit that balances add up?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "system_design",
+  "slug": "news-feed",
+  "difficulty": "medium",
+  "topics": [
+   "Caching",
+   "Fan-out",
+   "Ranking"
+  ],
+  "title": {
+   "es": "Feed de noticias",
+   "en": "News feed"
+  },
+  "statement": {
+   "es": "Diseña el feed de una red social: cada usuario ve publicaciones recientes de las cuentas que sigue. Algunas cuentas tienen millones de seguidores. El feed debe cargar en menos de 200 ms.",
+   "en": "Design a social network's feed: each user sees recent posts from the accounts they follow. Some accounts have millions of followers. The feed must load in under 200 ms."
+  },
+  "focus": [
+   "fan-out on write vs read",
+   "celebrity accounts",
+   "feed cache",
+   "pagination"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Cómo agregas un ranking en vez de orden cronológico?"
+   ],
+   "en": [
+    "How would you add ranking instead of chronological order?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "system_design",
+  "slug": "notification-service",
+  "difficulty": "medium",
+  "topics": [
+   "Queues",
+   "Reliability"
+  ],
+  "title": {
+   "es": "Servicio de notificaciones",
+   "en": "Notification service"
+  },
+  "statement": {
+   "es": "Diseña un servicio interno que otros equipos usan para enviar notificaciones por email, push y SMS: plantillas, preferencias del usuario, reintentos y un límite para no saturar a nadie.",
+   "en": "Design an internal service other teams use to send email, push and SMS notifications: templates, user preferences, retries, and a cap so nobody gets flooded."
+  },
+  "focus": [
+   "queueing and priorities",
+   "provider failover",
+   "deduplication",
+   "user preferences and quiet hours"
+  ],
+  "follow_ups": {
+   "es": [
+    "¿Cómo mides si una notificación llegó?"
+   ],
+   "en": [
+    "How do you measure whether a notification was delivered?"
+   ]
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ }
+]

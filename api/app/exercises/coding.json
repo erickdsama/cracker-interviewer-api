@@ -1,0 +1,1524 @@
+[
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "pair-with-sum",
+  "difficulty": "easy",
+  "topics": [
+   "Array",
+   "Hash Table"
+  ],
+  "title": {
+   "es": "Par que suma el objetivo",
+   "en": "Pair with target sum"
+  },
+  "statement": {
+   "es": "Recibes una lista de enteros `nums` y un entero `target`. Devuelve los índices `[i, j]` (con `i < j`) de los dos números que suman `target`. Siempre hay exactamente una respuesta.",
+   "en": "You get a list of integers `nums` and an integer `target`. Return the indices `[i, j]` (with `i < j`) of the two numbers that add up to `target`. There is always exactly one answer."
+  },
+  "signature": {
+   "name": "pairWithSum",
+   "params": [
+    {
+     "name": "nums",
+     "type": "int[]"
+    },
+    {
+     "name": "target",
+     "type": "int"
+    }
+   ],
+   "returns": "int[]"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Y si la lista viene ordenada?",
+    "¿Qué cambia si hay muchas consultas sobre la misma lista?"
+   ],
+   "en": [
+    "What if the list is sorted?",
+    "What changes with many queries on the same list?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      2,
+      7,
+      11,
+      15
+     ],
+     9
+    ],
+    "expected": [
+     0,
+     1
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      3,
+      2,
+      4
+     ],
+     6
+    ],
+    "expected": [
+     1,
+     2
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      5,
+      5
+     ],
+     10
+    ],
+    "expected": [
+     0,
+     1
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      -3,
+      4,
+      3,
+      90
+     ],
+     0
+    ],
+    "expected": [
+     0,
+     2
+    ],
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      1,
+      8,
+      2,
+      9,
+      4
+     ],
+     13
+    ],
+    "expected": [
+     3,
+     4
+    ],
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      0,
+      4,
+      3,
+      0
+     ],
+     0
+    ],
+    "expected": [
+     0,
+     3
+    ],
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def pair_with_sum(nums, target):\n    seen = {}\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return [seen[target - n], i]\n        seen[n] = i\n    return []\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "balanced-brackets",
+  "difficulty": "easy",
+  "topics": [
+   "String",
+   "Stack"
+  ],
+  "title": {
+   "es": "Paréntesis balanceados",
+   "en": "Balanced brackets"
+  },
+  "statement": {
+   "es": "Dada una cadena con los caracteres `()[]{}`, devuelve `true` si cada apertura se cierra con el mismo tipo y en el orden correcto.",
+   "en": "Given a string with the characters `()[]{}`, return `true` if every opening bracket is closed by the same type, in the right order."
+  },
+  "signature": {
+   "name": "isBalanced",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    }
+   ],
+   "returns": "bool"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Cómo lo harías si solo hubiera un tipo de paréntesis?"
+   ],
+   "en": [
+    "How would you do it with a single bracket type?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "()[]{}"
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     "([)]"
+    ],
+    "expected": false,
+    "hidden": false
+   },
+   {
+    "args": [
+     "{[]}"
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": true,
+    "hidden": true
+   },
+   {
+    "args": [
+     "(("
+    ],
+    "expected": false,
+    "hidden": true
+   },
+   {
+    "args": [
+     "}{"
+    ],
+    "expected": false,
+    "hidden": true
+   },
+   {
+    "args": [
+     "([]{()})"
+    ],
+    "expected": true,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def is_balanced(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for c in s:\n        if c in \"([{\":\n            stack.append(c)\n        elif not stack or stack.pop() != pairs[c]:\n            return False\n    return not stack\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "best-trade",
+  "difficulty": "easy",
+  "topics": [
+   "Array",
+   "Dynamic Programming"
+  ],
+  "title": {
+   "es": "La mejor operación",
+   "en": "Best single trade"
+  },
+  "statement": {
+   "es": "`prices[i]` es el precio de una acción el día `i`. Puedes comprar una vez y vender una vez después. Devuelve la mayor ganancia posible, o `0` si no hay ganancia.",
+   "en": "`prices[i]` is a stock's price on day `i`. You may buy once and sell once later. Return the largest possible profit, or `0` if no profit is possible."
+  },
+  "signature": {
+   "name": "bestTrade",
+   "params": [
+    {
+     "name": "prices",
+     "type": "int[]"
+    }
+   ],
+   "returns": "int"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Y si puedes hacer varias operaciones?"
+   ],
+   "en": [
+    "What if you can trade multiple times?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      7,
+      1,
+      5,
+      3,
+      6,
+      4
+     ]
+    ],
+    "expected": 5,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      7,
+      6,
+      4,
+      3,
+      1
+     ]
+    ],
+    "expected": 0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      2,
+      4,
+      1
+     ]
+    ],
+    "expected": 2,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 0,
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      3,
+      3,
+      5,
+      0,
+      0,
+      3,
+      1,
+      4
+     ]
+    ],
+    "expected": 4,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def best_trade(prices):\n    low, best = float(\"inf\"), 0\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "mirror-words",
+  "difficulty": "easy",
+  "topics": [
+   "String",
+   "Two Pointers"
+  ],
+  "title": {
+   "es": "¿Se lee igual al revés?",
+   "en": "Reads the same backwards"
+  },
+  "statement": {
+   "es": "Devuelve `true` si la frase se lee igual al derecho y al revés, ignorando mayúsculas y cualquier carácter que no sea letra o número.",
+   "en": "Return `true` if the phrase reads the same forwards and backwards, ignoring case and any character that is not a letter or digit."
+  },
+  "signature": {
+   "name": "isMirror",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    }
+   ],
+   "returns": "bool"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Puedes hacerlo sin crear una cadena nueva?"
+   ],
+   "en": [
+    "Can you do it without building a new string?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "Anita lava la tina"
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     "race a car"
+    ],
+    "expected": false,
+    "hidden": false
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     "No 'x' in Nixon"
+    ],
+    "expected": true,
+    "hidden": true
+   },
+   {
+    "args": [
+     "ab"
+    ],
+    "expected": false,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def is_mirror(s):\n    t = [c.lower() for c in s if c.isalnum()]\n    return t == t[::-1]\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "longest-unique-run",
+  "difficulty": "medium",
+  "topics": [
+   "String",
+   "Sliding Window",
+   "Hash Table"
+  ],
+  "title": {
+   "es": "Tramo más largo sin repetir",
+   "en": "Longest run without repeats"
+  },
+  "statement": {
+   "es": "Devuelve la longitud del tramo contiguo más largo de `s` en el que ningún carácter se repite.",
+   "en": "Return the length of the longest contiguous stretch of `s` in which no character repeats."
+  },
+  "signature": {
+   "name": "longestUniqueRun",
+   "params": [
+    {
+     "name": "s",
+     "type": "string"
+    }
+   ],
+   "returns": "int"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Y si se permiten como máximo k repetidos?"
+   ],
+   "en": [
+    "What if up to k repeats are allowed?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "abcabcbb"
+    ],
+    "expected": 3,
+    "hidden": false
+   },
+   {
+    "args": [
+     "bbbbb"
+    ],
+    "expected": 1,
+    "hidden": false
+   },
+   {
+    "args": [
+     "pwwkew"
+    ],
+    "expected": 3,
+    "hidden": false
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": 0,
+    "hidden": true
+   },
+   {
+    "args": [
+     "dvdf"
+    ],
+    "expected": 3,
+    "hidden": true
+   },
+   {
+    "args": [
+     "abba"
+    ],
+    "expected": 2,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def longest_unique_run(s):\n    last, start, best = {}, 0, 0\n    for i, c in enumerate(s):\n        if c in last and last[c] >= start:\n            start = last[c] + 1\n        last[c] = i\n        best = max(best, i - start + 1)\n    return best\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "merge-meetings",
+  "difficulty": "medium",
+  "topics": [
+   "Array",
+   "Sorting"
+  ],
+  "title": {
+   "es": "Unir reuniones",
+   "en": "Merge meetings"
+  },
+  "statement": {
+   "es": "Cada reunión es `[inicio, fin]`. Une las que se traslapan (o se tocan) y devuelve la lista resultante ordenada por inicio.",
+   "en": "Each meeting is `[start, end]`. Merge the ones that overlap (or touch) and return the result sorted by start."
+  },
+  "signature": {
+   "name": "mergeMeetings",
+   "params": [
+    {
+     "name": "meetings",
+     "type": "int[][]"
+    }
+   ],
+   "returns": "int[][]"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Cuántas salas necesitas como mínimo?"
+   ],
+   "en": [
+    "What's the minimum number of rooms needed?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       15,
+       18
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      6
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      15,
+      18
+     ]
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      5
+     ]
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       5,
+       7
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      2
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      10
+     ]
+    ],
+    "hidden": true
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": [],
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def merge_meetings(meetings):\n    out = []\n    for s, e in sorted(meetings):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "group-anagrams",
+  "difficulty": "medium",
+  "topics": [
+   "Array",
+   "Hash Table",
+   "String",
+   "Sorting"
+  ],
+  "title": {
+   "es": "Agrupar anagramas",
+   "en": "Group anagrams"
+  },
+  "statement": {
+   "es": "Agrupa las palabras que son anagramas entre sí. Dentro de cada grupo, conserva el orden original; los grupos van en el orden en que aparece su primera palabra.",
+   "en": "Group the words that are anagrams of each other. Keep the original order inside each group; groups go in the order their first word appears."
+  },
+  "signature": {
+   "name": "groupAnagrams",
+   "params": [
+    {
+     "name": "words",
+     "type": "string[]"
+    }
+   ],
+   "returns": "string[][]"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Puedes evitar ordenar cada palabra?"
+   ],
+   "en": [
+    "Can you avoid sorting each word?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      "eat",
+      "tea",
+      "tan",
+      "ate",
+      "nat",
+      "bat"
+     ]
+    ],
+    "expected": [
+     [
+      "eat",
+      "tea",
+      "ate"
+     ],
+     [
+      "tan",
+      "nat"
+     ],
+     [
+      "bat"
+     ]
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      ""
+     ]
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      "a"
+     ]
+    ],
+    "expected": [
+     [
+      "a"
+     ]
+    ],
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      "abc",
+      "bca",
+      "xyz",
+      "zyx",
+      "cab"
+     ]
+    ],
+    "expected": [
+     [
+      "abc",
+      "bca",
+      "cab"
+     ],
+     [
+      "xyz",
+      "zyx"
+     ]
+    ],
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(\"\".join(sorted(w)), []).append(w)\n    return list(groups.values())\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "top-k-frequent",
+  "difficulty": "medium",
+  "topics": [
+   "Array",
+   "Hash Table",
+   "Heap (Priority Queue)",
+   "Sorting"
+  ],
+  "title": {
+   "es": "Los k más frecuentes",
+   "en": "Top k frequent"
+  },
+  "statement": {
+   "es": "Devuelve los `k` números que más se repiten en `nums`, del más al menos frecuente. Si empatan, va primero el número menor.",
+   "en": "Return the `k` numbers that appear most often in `nums`, from most to least frequent. On ties, the smaller number goes first."
+  },
+  "signature": {
+   "name": "topKFrequent",
+   "params": [
+    {
+     "name": "nums",
+     "type": "int[]"
+    },
+    {
+     "name": "k",
+     "type": "int"
+    }
+   ],
+   "returns": "int[]"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Se puede en O(n)?"
+   ],
+   "en": [
+    "Can it be done in O(n)?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     2
+    ],
+    "expected": [
+     1,
+     2
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      1
+     ],
+     1
+    ],
+    "expected": [
+     1
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      4,
+      4,
+      5,
+      5,
+      6
+     ],
+     2
+    ],
+    "expected": [
+     4,
+     5
+    ],
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      3,
+      0,
+      1,
+      0
+     ],
+     1
+    ],
+    "expected": [
+     0
+    ],
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      -1,
+      -1,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     3
+    ],
+    "expected": [
+     3,
+     -1,
+     2
+    ],
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def top_k_frequent(nums, k):\n    count = {}\n    for n in nums:\n        count[n] = count.get(n, 0) + 1\n    return [n for n, _ in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))[:k]]\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "count-islands",
+  "difficulty": "medium",
+  "topics": [
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Matrix"
+  ],
+  "title": {
+   "es": "Contar islas",
+   "en": "Count islands"
+  },
+  "statement": {
+   "es": "`grid` es un mapa con `1` (tierra) y `0` (agua). Una isla es un grupo de tierra conectado en horizontal o vertical. Devuelve cuántas islas hay.",
+   "en": "`grid` is a map of `1` (land) and `0` (water). An island is land connected horizontally or vertically. Return how many islands there are."
+  },
+  "signature": {
+   "name": "countIslands",
+   "params": [
+    {
+     "name": "grid",
+     "type": "int[][]"
+    }
+   ],
+   "returns": "int"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Y si el mapa no cabe en memoria?",
+    "¿Cómo devolverías el tamaño de la isla más grande?"
+   ],
+   "en": [
+    "What if the map doesn't fit in memory?",
+    "How would you return the size of the largest island?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    "expected": 3,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ]
+    ],
+    "expected": 1,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       0
+      ]
+     ]
+    ],
+    "expected": 0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       0,
+       1,
+       0,
+       1
+      ]
+     ]
+    ],
+    "expected": 3,
+    "hidden": true
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def count_islands(grid):\n    seen = set()\n    rows = len(grid)\n    count = 0\n    for r in range(rows):\n        for c in range(len(grid[r])):\n            if grid[r][c] == 1 and (r, c) not in seen:\n                count += 1\n                stack = [(r, c)]\n                seen.add((r, c))\n                while stack:\n                    y, x = stack.pop()\n                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        ny, nx = y + dy, x + dx\n                        if 0 <= ny < rows and 0 <= nx < len(grid[ny]) and grid[ny][nx] == 1 and (ny, nx) not in seen:\n                            seen.add((ny, nx))\n                            stack.append((ny, nx))\n    return count\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "fewest-coins",
+  "difficulty": "medium",
+  "topics": [
+   "Array",
+   "Dynamic Programming"
+  ],
+  "title": {
+   "es": "Mínimo de monedas",
+   "en": "Fewest coins"
+  },
+  "statement": {
+   "es": "Con monedas de las denominaciones en `coins` (puedes repetir), devuelve el mínimo de monedas para sumar exactamente `amount`, o `-1` si no se puede.",
+   "en": "Using coins of the denominations in `coins` (repeats allowed), return the fewest coins that add up to exactly `amount`, or `-1` if it can't be done."
+  },
+  "signature": {
+   "name": "fewestCoins",
+   "params": [
+    {
+     "name": "coins",
+     "type": "int[]"
+    },
+    {
+     "name": "amount",
+     "type": "int"
+    }
+   ],
+   "returns": "int"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Y si te piden cuántas combinaciones distintas hay?"
+   ],
+   "en": [
+    "What if you're asked how many distinct combinations exist?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      5
+     ],
+     11
+    ],
+    "expected": 3,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      2
+     ],
+     3
+    ],
+    "expected": -1,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      1
+     ],
+     0
+    ],
+    "expected": 0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      3,
+      7
+     ],
+     20
+    ],
+    "expected": 4,
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      186,
+      419,
+      83,
+      408
+     ],
+     6249
+    ],
+    "expected": 20,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def fewest_coins(coins, amount):\n    inf = amount + 1\n    best = [0] + [inf] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                best[a] = min(best[a], best[a - c] + 1)\n    return best[amount] if best[amount] <= amount else -1\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "course-order",
+  "difficulty": "medium",
+  "topics": [
+   "Graph",
+   "Topological Sort",
+   "Breadth-First Search"
+  ],
+  "title": {
+   "es": "Orden de cursos",
+   "en": "Course order"
+  },
+  "statement": {
+   "es": "Hay `n` cursos (de `0` a `n-1`). Cada par `[a, b]` en `prereqs` significa que para tomar `a` primero hay que tomar `b`. Devuelve `true` si se pueden terminar todos.",
+   "en": "There are `n` courses (`0` to `n-1`). Each pair `[a, b]` in `prereqs` means you must take `b` before `a`. Return `true` if all courses can be finished."
+  },
+  "signature": {
+   "name": "canFinish",
+   "params": [
+    {
+     "name": "n",
+     "type": "int"
+    },
+    {
+     "name": "prereqs",
+     "type": "int[][]"
+    }
+   ],
+   "returns": "bool"
+  },
+  "follow_ups": {
+   "es": [
+    "Devuelve un orden válido para tomarlos."
+   ],
+   "en": [
+    "Return a valid order to take them."
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     2,
+     [
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     2,
+     [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "expected": false,
+    "hidden": false
+   },
+   {
+    "args": [
+     3,
+     []
+    ],
+    "expected": true,
+    "hidden": false
+   },
+   {
+    "args": [
+     4,
+     [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    ],
+    "expected": false,
+    "hidden": true
+   },
+   {
+    "args": [
+     5,
+     [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    ],
+    "expected": true,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def can_finish(n, prereqs):\n    indeg = [0] * n\n    adj = [[] for _ in range(n)]\n    for a, b in prereqs:\n        adj[b].append(a)\n        indeg[a] += 1\n    queue = [i for i in range(n) if indeg[i] == 0]\n    done = 0\n    while queue:\n        x = queue.pop()\n        done += 1\n        for y in adj[x]:\n            indeg[y] -= 1\n            if indeg[y] == 0:\n                queue.append(y)\n    return done == n\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "trapped-rain",
+  "difficulty": "hard",
+  "topics": [
+   "Array",
+   "Two Pointers",
+   "Stack",
+   "Dynamic Programming"
+  ],
+  "title": {
+   "es": "Agua atrapada",
+   "en": "Trapped rainwater"
+  },
+  "statement": {
+   "es": "`heights` describe columnas de ancho 1. Después de llover, ¿cuántas unidades de agua quedan atrapadas entre ellas?",
+   "en": "`heights` describes columns of width 1. After it rains, how many units of water are trapped between them?"
+  },
+  "signature": {
+   "name": "trappedWater",
+   "params": [
+    {
+     "name": "heights",
+     "type": "int[]"
+    }
+   ],
+   "returns": "int"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Puedes hacerlo con memoria O(1)?"
+   ],
+   "en": [
+    "Can you do it with O(1) extra memory?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1
+     ]
+    ],
+    "expected": 6,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      4,
+      2,
+      0,
+      3,
+      2,
+      5
+     ]
+    ],
+    "expected": 9,
+    "hidden": false
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      3,
+      0,
+      0,
+      2,
+      0,
+      4
+     ]
+    ],
+    "expected": 10,
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ],
+    "expected": 0,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def trapped_water(heights):\n    left, right = 0, len(heights) - 1\n    lmax = rmax = water = 0\n    while left < right:\n        if heights[left] < heights[right]:\n            lmax = max(lmax, heights[left])\n            water += lmax - heights[left]\n            left += 1\n        else:\n            rmax = max(rmax, heights[right])\n            water += rmax - heights[right]\n            right -= 1\n    return water\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ },
+ {
+  "kind": "coding",
+  "compare": "exact",
+  "slug": "median-two-sorted",
+  "difficulty": "hard",
+  "topics": [
+   "Array",
+   "Binary Search",
+   "Divide and Conquer"
+  ],
+  "title": {
+   "es": "Mediana de dos listas ordenadas",
+   "en": "Median of two sorted lists"
+  },
+  "statement": {
+   "es": "Dadas dos listas ordenadas `a` y `b`, devuelve la mediana de todos sus elementos juntos. Apunta a O(log(m+n)).",
+   "en": "Given two sorted lists `a` and `b`, return the median of all their elements combined. Aim for O(log(m+n))."
+  },
+  "signature": {
+   "name": "medianOfTwo",
+   "params": [
+    {
+     "name": "a",
+     "type": "int[]"
+    },
+    {
+     "name": "b",
+     "type": "int[]"
+    }
+   ],
+   "returns": "double"
+  },
+  "follow_ups": {
+   "es": [
+    "¿Cómo generalizas a k listas?"
+   ],
+   "en": [
+    "How would you generalise to k lists?"
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "expected": 2.0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "expected": 2.5,
+    "hidden": false
+   },
+   {
+    "args": [
+     [],
+     [
+      1
+     ]
+    ],
+    "expected": 1.0,
+    "hidden": false
+   },
+   {
+    "args": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "expected": 0.0,
+    "hidden": true
+   },
+   {
+    "args": [
+     [
+      1,
+      5,
+      9
+     ],
+     [
+      2,
+      3,
+      4,
+      10
+     ]
+    ],
+    "expected": 4.0,
+    "hidden": true
+   }
+  ],
+  "reference": {
+   "python": "def median_of_two(a, b):\n    merged = sorted(a + b)\n    n = len(merged)\n    if n % 2:\n        return float(merged[n // 2])\n    return (merged[n // 2 - 1] + merged[n // 2]) / 2\n"
+  },
+  "source": "cracker-original",
+  "license": "proprietary"
+ }
+]

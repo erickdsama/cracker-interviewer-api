@@ -1,36 +1,28 @@
-# Backend Architecture
+# Cracker interviewer: backend
 
-This project follows Clean Architecture principles to ensure modularity, testability, and maintainability.
+| Folder | What | Stack |
+| --- | --- | --- |
+| [`api/`](api) | HTTP API: auth, processes, CV parsing, rounds, voice sessions, quotas, prompts | Python 3.12, FastAPI, SQLAlchemy 2, Alembic |
+| [`worker/`](worker) | Long jobs: session evaluation, file purge, stale-session sweeper | Go, River on Postgres |
+| [`audio/`](audio) | Transcript with word timestamps, pace, filler words, pauses, waveform | Rust, axum, whisper.cpp |
 
-## Directory Structure
+The web app is in [`cracker-interviewer`](https://github.com/erickdsama/cracker-interviewer).
 
-- **`routers/`**: The entry points for the API. They handle HTTP requests and responses but contain NO business logic. They delegate to Services.
-- **`services/`**: Contain the business logic of the application. They interact with Repositories for data access and other services (like AI, Scraper).
-- **`repositories/`**: Handle all database interactions. They abstract the underlying database technology (SQLModel/SQLAlchemy) from the rest of the application.
-- **`models.py`**: Defines the data entities and database schema.
-- **`core/`**: (Planned) Configuration and common utilities.
+## Run
 
-## Key Components
+```sh
+cp .env.example .env
+./audio/scripts/download-model.sh     # optional: real Whisper transcription (~470 MB)
+docker compose up --build             # Postgres :5432, API :8000
+```
 
-### Repositories
-- `BaseRepository`: Generic CRUD operations.
-- `UserRepository`: User-specific data access.
-- `SessionRepository`: Session-specific data access.
+Without keys it runs in development mode (scripted interviewer, simulated transcript if no Whisper model,
+canned evaluation). See each folder's README for its settings.
 
-### Services
-- `AuthService`: Handles authentication (Signup, Login, Google Auth).
-- `SessionService`: Handles interview session management, including AI interaction and context gathering.
-- `CodeService`: Handles code execution.
-- `AIService`: Wrapper for Google Gemini API.
-- `ScraperService`: Handles web scraping.
-- `ParserService`: Handles resume parsing.
+## Tests
 
-### Routers
-- `auth.py`: Authentication endpoints.
-- `sessions.py`: Session management endpoints.
-- `context.py`: Context gathering endpoints.
-- `code.py`: Code execution endpoints.
-- `speech.py`: TTS endpoints.
-
-## Dependency Injection
-We use FastAPI's dependency injection system (`Depends`) to inject Repositories into Services, and Services into Routers. This allows for easy mocking during testing.
+```sh
+cd api && uv run pytest               # needs a Postgres database named cracker_test
+cd worker && go test ./...
+cd audio && cargo test
+```

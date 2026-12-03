@@ -50,3 +50,11 @@ Thumbs.db
 
 # Uploads
 uploads/
+
+# Rebuild
+.venv/
+data/
+target/
+models/*.bin
+audio/models/*.bin
+audio/models/*.part
